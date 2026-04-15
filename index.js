@@ -1,0 +1,40 @@
+import express from "express";
+import coursesRouter from './routes/courses.route.js'
+import { mongoose } from "mongoose";
+import dotenv from 'dotenv'
+import httpStatusText from "./utils/httpStatusText.js";
+import cors from 'cors'
+
+dotenv.config()
+// i can add the db name at last of url rather than write it in code to connect on it
+// const url = "mongodb+srv://shehaban:nodejs_123@learn-mongo-db.yhcuzre.mongodb.net/nodeJs"
+const url = process.env.MONGO_URL
+
+mongoose.connect(url).then( () => {
+  console.log("mongodb server started.");
+  
+})
+
+const app = express();  
+app.use(express.json());
+
+// to make the two origins of my backend localhost and frontend localhost to contact with us without cors problems
+app.use(cors())
+
+// const PORT = 5000;
+
+app.use('/api/courses', coursesRouter )
+
+// for the false api like /coursessss || /courseszsdhf -> this is the middleware error handler 
+app.use((req, res) => {
+  return res.status(404).json({status: httpStatusText.ERROR, message: 'this resource is not available'})
+})
+
+app.use((error, req, res, next) => {
+  return res.status(error.statusCode || 500).json({ status: httpStatusText.ERROR, error: error.message })
+})
+
+
+app.listen(process.env.PORT, () => {
+  console.log("listening on PORT 5000");
+});
