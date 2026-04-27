@@ -1,6 +1,6 @@
-const SUCCESS = "success";
-const ERROR = "error";
-const FAIL = "fail";
+const SUCCESS = "SUCCESS";
+const ERROR = "ERROR";
+const FAIL = "FAIL";
 
 export default {
   SUCCESS,

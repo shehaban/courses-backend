@@ -1,5 +1,6 @@
 import express from "express";
 import coursesRouter from './routes/courses.route.js'
+import usersRouter from './routes/users.route.js'
 import { mongoose } from "mongoose";
 import dotenv from 'dotenv'
 import httpStatusText from "./utils/httpStatusText.js";
@@ -24,6 +25,7 @@ app.use(cors())
 // const PORT = 5000;
 
 app.use('/api/courses', coursesRouter )
+app.use('/api/users', usersRouter )
 
 // for the false api like /coursessss || /courseszsdhf -> this is the middleware error handler 
 app.use((req, res) => {
@@ -36,5 +38,5 @@ app.use((error, req, res, next) => {
 
 
 app.listen(process.env.PORT, () => {
-  console.log("listening on PORT 5000");
+  console.log("listening on PORT 5001");
 });
