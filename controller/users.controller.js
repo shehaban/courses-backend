@@ -59,7 +59,8 @@ export const register = asyncHandler (async (req, res, next) => {
         lastName, 
         email,
         password: hashedPassword,
-        role
+        role,
+        avatar: req.file.filename
     })
 
     const token = generateJWT({ email: newUser.email, id: newUser._id, role: newUser.role })

@@ -28,6 +28,10 @@ const userSchema = mongoose.Schema({
         type: String,
         enum: [userRole.ADMIN, userRole.MANAGER, userRole.USER],
         default: userRole.USER
+    }, 
+    avatar: {
+        type: String,
+        default: '/uploads/profile.png'
     }
 })
 
