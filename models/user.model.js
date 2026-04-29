@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import validator from "validator"
+import { userRole } from "../utils/userRoles.js";
 
 const userSchema = mongoose.Schema({
     firstName: {
@@ -22,6 +23,11 @@ const userSchema = mongoose.Schema({
     },
     token: {
         type: String
+    }, 
+    role: {
+        type: String,
+        enum: [userRole.ADMIN, userRole.MANAGER, userRole.USER],
+        default: userRole.USER
     }
 })
 

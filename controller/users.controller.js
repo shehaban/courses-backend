@@ -44,7 +44,7 @@ export const getUser = asyncHandler( async (req, res, next) => {
 
 // register
 export const register = asyncHandler (async (req, res, next) => {
-    const { firstName, lastName, email, password } = req.body
+    const { firstName, lastName, email, password, role } = req.body
 
     const oldUser = await User.findOne({ email: email })
     if(oldUser) {
@@ -58,10 +58,11 @@ export const register = asyncHandler (async (req, res, next) => {
         firstName, 
         lastName, 
         email,
-        password: hashedPassword
+        password: hashedPassword,
+        role
     })
 
-    const token = generateJWT({ email: newUser.email, id: newUser._id })
+    const token = generateJWT({ email: newUser.email, id: newUser._id, role: newUser.role })
     newUser.token = token
 
     await newUser.save()
@@ -86,7 +87,7 @@ export const login = asyncHandler (async (req, res, next) => {
 
     if(user && matchedPassword){
 
-        const token = generateJWT({email: user.email, id: user._id})
+        const token = generateJWT({email: user.email, id: user._id, role: user.role})
 
         return res.status(200).json({status: httpStatusText.SUCCESS, data: {token}})
     } else{
